@@ -1,80 +1,64 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="tr">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.3">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saniye Sayacı</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  color: white;
+}
+.box { text-align: center; }
+#counter {
+  font-size: 120px;
+  font-weight: bold;
+}
+button {
+  font-size: 24px;
+  padding: 14px 22px;
+  margin: 8px;
+  border-radius: 12px;
+  border: none;
+}
+</style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="tr"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1">&lt;meta charset="UTF-8" /&gt;</p>
-<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
-<p class="p1">&lt;title&gt;Saniye Sayacı&lt;/title&gt;</p>
-<p class="p1">&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>height: 100vh;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>font-family: Arial, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>background: #111;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.box { text-align: center; }</p>
-<p class="p1"><span class="Apple-converted-space">  </span>#counter {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>font-size: 120px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>font-weight: bold;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>button {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>font-size: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>padding: 14px 22px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>margin: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1">&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="counter"&gt;0&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="start()"&gt;Başlat&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="stop()"&gt;Durdur&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="reset()"&gt;Sıfırla&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;script&gt;</p>
-<p class="p1">let seconds = 0;</p>
-<p class="p1">let timer = null;</p>
-<p class="p2"><br></p>
-<p class="p1">function start() {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if (timer !== null) return;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>timer = setInterval(() =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>seconds++;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("counter").textContent = seconds;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}, 1000);</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function stop() {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>clearInterval(timer);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>timer = null;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function reset() {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>stop();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>seconds = 0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("counter").textContent = seconds;</p>
-<p class="p1">}</p>
-<p class="p1">&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+<div class="box">
+  <div id="counter">0</div>
+  <button onclick="start()">Başlat</button>
+  <button onclick="stop()">Durdur</button>
+  <button onclick="reset()">Sıfırla</button>
+</div>
+
+<script>
+let seconds = 0;
+let timer = null;
+
+function start() {
+  if (timer !== null) return;
+  timer = setInterval(() => {
+    seconds++;
+    document.getElementById("counter").textContent = seconds;
+  }, 1000);
+}
+
+function stop() {
+  clearInterval(timer);
+  timer = null;
+}
+
+function reset() {
+  stop();
+  seconds = 0;
+  document.getElementById("counter").textContent = seconds;
+}
+</script>
 </body>
 </html>
