@@ -3,49 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saniye Sayacı</title>
+<title>Geri Sayım</title>
 <style>
 body {
   margin: 0;
-  height: 100vh;
+  min-height: 100vh;
   font-family: Arial, sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #111;
+  background: #111111;
   color: white;
 }
-.box { text-align: center; }
-#counter {
-  font-size: 120px;
-  font-weight: bold;
+.box {
+  text-align: center;
 }
-button {
-  font-size: 24px;
-  padding: 14px 22px;
+#counter {
+  font-size: 110px;
+  font-weight: bold;
+  margin: 25px 0;
+}
+input, button {
+  font-size: 22px;
+  padding: 12px 18px;
   margin: 8px;
   border-radius: 12px;
   border: none;
 }
+#inputSeconds {
+  width: 220px;
+  text-align: center;
+}
 </style>
 </head>
 <body>
+
 <div class="box">
-  <div id="counter">0</div>
+  <input id="inputSeconds" type="number" placeholder="Saniye gir" value="3600">
+
+  <br>
+
+  <label>Arkaplan:</label>
+  <input type="color" id="bgColor" value="#111111">
+
+  <label>Yazı:</label>
+  <input type="color" id="textColor" value="#ffffff">
+
+  <div id="counter">3600</div>
+
   <button onclick="start()">Başlat</button>
   <button onclick="stop()">Durdur</button>
   <button onclick="reset()">Sıfırla</button>
 </div>
 
 <script>
-let seconds = 0;
+let seconds = 3600;
 let timer = null;
+
+const input = document.getElementById("inputSeconds");
+const counter = document.getElementById("counter");
+const bgColor = document.getElementById("bgColor");
+const textColor = document.getElementById("textColor");
+
+input.addEventListener("input", () => {
+  if (timer === null) {
+    seconds = Number(input.value) || 0;
+    counter.textContent = seconds;
+  }
+});
+
+bgColor.addEventListener("input", () => {
+  document.body.style.backgroundColor = bgColor.value;
+});
+
+textColor.addEventListener("input", () => {
+  document.body.style.color = textColor.value;
+});
 
 function start() {
   if (timer !== null) return;
+
+  seconds = Number(counter.textContent) || Number(input.value) || 0;
+
   timer = setInterval(() => {
-    seconds++;
-    document.getElementById("counter").textContent = seconds;
+    if (seconds > 0) {
+      seconds--;
+      counter.textContent = seconds;
+    } else {
+      stop();
+      alert("Süre bitti!");
+    }
   }, 1000);
 }
 
@@ -56,9 +103,12 @@ function stop() {
 
 function reset() {
   stop();
-  seconds = 0;
-  document.getElementById("counter").textContent = seconds;
+  seconds = Number(input.value) || 0;
+  counter.textContent = seconds;
 }
+
+counter.textContent = seconds;
 </script>
+
 </body>
 </html>
